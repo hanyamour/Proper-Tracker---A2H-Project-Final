@@ -1,0 +1,91 @@
+#: set PRIMARY_COLOR (66/255, 96/255, 163/255, 1)  # Warna Background (Biru Tua)
+#: set ACCENT_COLOR (255/255, 203/255, 219/255, 1) # Warna Aksen (Pink Muda)
+
+<LoginScreen>:
+    name: 'login' 
+    canvas.before:
+        Rectangle:
+            # Ganti 'latar_belakang_splash.jpg' dengan nama file gambar Anda
+            source: 'bg ProPer.png' 
+            pos: self.pos
+            size: self.size
+
+    MDCard:
+        size_hint: None, None
+        size: 550, 520 
+        pos_hint: {"center_x":.5, "center_y":.5}
+        radius: [20,]
+        md_bg_color: 1, 1, 1, 1 
+
+        BoxLayout:
+            orientation: 'vertical'
+            padding: "40dp"
+            spacing: "25dp"
+
+            MDLabel:
+                text: app.current_mode 
+                halign: 'center'
+                font_size: '30sp'
+                color: ACCENT_COLOR 
+                font_style: 'H3'
+        
+            MDTextField:
+                id: email_input 
+                hint_text: "Email"
+                mode: "rectangle" 
+                line_color_normal: 170/255, 170/255, 170/255, 1
+                line_color_focus: ACCENT_COLOR 
+                text_color_normal: 0,0,0,1
+                text_color_focus: 0,0,0,1
+
+            MDTextField:
+                id: password_input 
+                hint_text: "Password"
+                password: True
+                mode: "rectangle"
+                line_color_normal: 170/255, 170/255, 170/255, 1
+                line_color_focus: ACCENT_COLOR 
+                text_color_normal: 0,0,0,1
+                text_color_focus: 0,0,0,1
+
+            MDFillRoundFlatButton:
+                text: app.button_text 
+                size_hint_x: None
+                width: 300
+                pos_hint: {"center_x": .5}
+
+                md_bg_color: ACCENT_COLOR 
+                text_color: 1, 1, 1, 1
+
+                on_release: app.handle_auth(email_input.text, password_input.text) 
+            
+            MDTextButton:
+                text: app.link_text 
+                halign: 'center'
+                font_style: 'Caption'
+                size_hint_y: None
+                height: self.texture_size[1]
+                pos_hint: {"center_x": .5}
+                theme_text_color: "Custom"
+                text_color: PRIMARY_COLOR 
+            
+                on_release: app.switch_mode()
+
+            MDLabel:
+                id: db_status_label
+                text: app.db_status 
+                halign: 'center'
+                font_size: '12sp'
+                color: [1, 1, 1, 1] if 'Berhasil' in app.db_status else [1, 0, 0, 1]
+                size_hint_y: None
+                height: self.texture_size[1]
+                
+                        
+    MDLabel:
+        text: "a2hproject"
+        size_hint_y: None
+        height: self.texture_size[1]
+        pos_hint: {"x":.02, "y": .02}
+        halign: "left"
+        color: 1, 1, 1, .6
+        font_size: "14sp"

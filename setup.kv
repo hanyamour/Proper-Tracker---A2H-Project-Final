@@ -1,0 +1,49 @@
+#: set PRIMARY_COLOR (66/255, 96/255, 163/255, 1)  # Warna Background (Biru Tua)
+#: set ACCENT_COLOR (255/255, 203/255, 219/255, 1) # Warna Aksen (Pink Muda)
+
+<SetNicknameScreen>:
+    name: 'set_nickname'
+    md_bg_color: PRIMARY_COLOR
+
+    MDCard:
+        size_hint: None, None
+        size: 500, 350
+        pos_hint: {"center_x":.5, "center_y":.5}
+        radius: [20,]
+        md_bg_color: 1, 1, 1, 1
+
+        BoxLayout:
+            orientation: 'vertical'
+            padding: "40dp"
+            spacing: "30dp"
+        
+            MDLabel:
+                text: "Buat Nickname kamu^^"
+                halign: 'center'
+                font_size: '24sp'
+                color: PRIMARY_COLOR
+                font_style: 'H5'
+
+            MDLabel:
+                text: "Nama panggilan ini akan muncul di Dashboard Anda."
+                halign: 'center'
+                font_size: '14sp'
+                color: [0.3, 0.3, 0.3, 1]
+        
+            MDTextField:
+                id: nickname_input
+                hint_text: "Nama Panggilan (Min. 3 karakter)"
+                mode: "rectangle" 
+                line_color_focus: ACCENT_COLOR 
+                text_color_focus: 0,0,0,1
+        
+            MDFillRoundFlatButton:
+                text: "Lanjutkan ke Dashboard"
+                size_hint_x: None
+                width: 300
+                pos_hint: {"center_x": .5}
+                md_bg_color: ACCENT_COLOR 
+                text_color: 1, 1, 1, 1
+            
+            # Panggil fungsi save_nickname
+                on_release: app.save_nickname(nickname_input.text)

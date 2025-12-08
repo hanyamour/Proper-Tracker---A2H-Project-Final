@@ -1,0 +1,62 @@
+#: set PRIMARY_COLOR (66/255, 96/255, 163/255, 1)  
+#: set ACCENT_COLOR (236/255, 111/255, 149/255, 1) 
+
+<SplashScreen>:
+    name: 'splash'
+    canvas.before:
+        Rectangle:
+            
+            source: 'bg ProPer.png' 
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: "50dp"
+        spacing: "30dp"
+        halign: 'center'
+        valign: 'center'
+
+        MDBoxLayout:
+            orientation: 'vertical'
+            spacing: "15dp"
+            size_hint_y: 0.5
+            height: self.minimum_height
+        
+            Image:
+                source: "LOGO PROPER.png" 
+                size_hint: None, None
+                size: "320dp", "320dp" 
+                pos_hint: {"center_x": .5, "center_y": 1}
+        
+        
+            MDLabel:
+                text: "ProPer"
+                halign: 'center'
+                font_style: 'H2' 
+                color: ACCENT_COLOR 
+                font_name: 'asset/font/Lovely Cute.ttf'
+        
+            MDLabel:
+                text: "Project By A2H"
+                halign: 'center'
+                font_style: 'Body1'
+                pos_hint: {"center_y": 0.8}
+                color: [1, 1, 1, 0.7] 
+            
+            Widget:
+                size_hint_y: 1
+
+    MDFillRoundFlatButton:
+        text: "Mulai"
+        size_hint_x: None
+        width: 200
+        font_name: 'asset/font/Montserrat-Bold.ttf'
+        pos_hint: {"center_x": .5, "center_y": 0.1}
+        md_bg_color: ACCENT_COLOR 
+        text_color: 1, 1, 1, 1
+        font_size: '18sp'
+        font_style: 'H5'
+
+    
+        on_release: app.root.current = 'login'
