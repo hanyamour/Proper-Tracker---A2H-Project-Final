@@ -1,0 +1,45 @@
+#: set PRIMARY_COLOR (66/255, 96/255, 163/255, 1)  # Warna Background (Biru Tua)
+#: set ACCENT_COLOR (255/255, 203/255, 219/255, 1) # Warna Aksen (Pink Muda)
+
+<DashboardScreen>:
+    name: 'dashboard'
+    md_bg_color: [0.95, 0.95, 0.95, 1] 
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: "40dp"
+        spacing: "50dp"
+        pos_hint: {"center_x": .5, "center_y": .5}
+
+        MDLabel:
+            text: f"Selamat Datang,"
+            halign: 'center'
+            font_style: 'H4'
+            color: PRIMARY_COLOR
+            size_hint_y: None
+            height: self.texture_size[1]
+    
+        MDLabel:
+            text: app.user_nickname 
+            halign: 'center'
+            font_style: 'H2'
+            color: ACCENT_COLOR
+            size_hint_y: None
+            height: self.texture_size[1]
+        
+        MDLabel:
+            text: "Ini adalah Dashboard Utama kami.\n untuk selanjutnya masih proses yhaa^^."
+            halign: 'center'
+            font_style: 'Body1'
+            color: [0.3, 0.3, 0.3, 1]
+            size_hint_y: None
+            height: self.texture_size[1]
+
+        MDFillRoundFlatButton:
+            text: "Logout"
+            size_hint_x: None
+            width: 200
+            pos_hint: {"center_x": .5}
+            md_bg_color: PRIMARY_COLOR 
+            text_color: 1, 1, 1, 1
+            on_release: app.logout()
