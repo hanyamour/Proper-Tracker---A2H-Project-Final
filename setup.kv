@@ -1,48 +1,51 @@
-#: set PRIMARY_COLOR (66/255, 96/255, 163/255, 1)  # Warna Background (Biru Tua)
-#: set ACCENT_COLOR (255/255, 203/255, 219/255, 1) # Warna Aksen (Pink Muda)
+#: import dp kivy.metrics.dp
+#: set PRIMARY_COLOR (66/255., 96/255., 163/255., 1)  # Warna Background (Biru Tua)
+#: set ACCENT_COLOR (255/255., 203/255., 219/255., 1) # Warna Aksen (Pink Muda)
 
 <SetNicknameScreen>:
     name: 'set_nickname'
-    md_bg_color: PRIMARY_COLOR
+    on_kv_post: print("DEBUG: SetNicknameScreen loaded")
+    md_bg_color: app.PRIMARY_COLOR
 
     MDCard:
-        size_hint: None, None
-        size: 500, 350
-        pos_hint: {"center_x":.5, "center_y":.5}
-        radius: [20,]
+        size_hint: 0.35, 0.4
+        pos_hint: {"center_x":0.5, "center_y":0.5}
+        radius: [20]
+        padding: "20dp"
         md_bg_color: 1, 1, 1, 1
 
         BoxLayout:
             orientation: 'vertical'
-            padding: "40dp"
-            spacing: "30dp"
+            spacing: "35dp"
         
             MDLabel:
                 text: "Buat Nickname kamu^^"
                 halign: 'center'
+                valign: 'top'
                 font_size: '24sp'
-                color: PRIMARY_COLOR
+                color: app.PRIMARY_COLOR
                 font_style: 'H5'
 
             MDLabel:
                 text: "Nama panggilan ini akan muncul di Dashboard Anda."
                 halign: 'center'
+                pos_hint_y: 0.75
                 font_size: '14sp'
                 color: [0.3, 0.3, 0.3, 1]
         
-            MDTextField:
+            MDTextFieldRect:
                 id: nickname_input
-                hint_text: "Nama Panggilan (Min. 3 karakter)"
-                mode: "rectangle" 
-                line_color_focus: ACCENT_COLOR 
+                hint_text: "Nama Panggilan (Min. 3 karakter)"                
+                line_color_focus: app.ACCENT_COLOR 
                 text_color_focus: 0,0,0,1
+                size_hint: 0.7, 0.6
+                pos_hint: {"center_x": 0.5}
         
             MDFillRoundFlatButton:
-                text: "Lanjutkan ke Dashboard"
-                size_hint_x: None
-                width: 300
-                pos_hint: {"center_x": .5}
-                md_bg_color: ACCENT_COLOR 
+                text: "OK"
+                size_hint_x: 0.8
+                pos_hint: {"center_x": 0.5}
+                md_bg_color: app.ACCENT_COLOR 
                 text_color: 1, 1, 1, 1
             
             # Panggil fungsi save_nickname

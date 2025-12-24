@@ -1,62 +1,58 @@
-#: set PRIMARY_COLOR (66/255, 96/255, 163/255, 1)  
-#: set ACCENT_COLOR (236/255, 111/255, 149/255, 1) 
+#: import dp kivy.metrics.dp
+#: set PRIMARY_COLOR (66/255., 96/255., 163/255., 1)  
+#: set ACCENT_COLOR (236/255., 111/255., 149/255., 1) 
 
 <SplashScreen>:
-    name: 'splash'
+    name: "splash"
+    on_kv_post: print("DEBUG: SplashScreen loaded")
+
     canvas.before:
         Rectangle:
-            
-            source: 'bg ProPer.png' 
+            source: "bg ProPer.png"
             pos: self.pos
             size: self.size
 
-    BoxLayout:
-        orientation: 'vertical'
-        padding: "50dp"
-        spacing: "30dp"
-        halign: 'center'
-        valign: 'center'
-
-        MDBoxLayout:
-            orientation: 'vertical'
-            spacing: "15dp"
-            size_hint_y: 0.5
-            height: self.minimum_height
-        
-            Image:
-                source: "LOGO PROPER.png" 
-                size_hint: None, None
-                size: "320dp", "320dp" 
-                pos_hint: {"center_x": .5, "center_y": 1}
-        
-        
-            MDLabel:
-                text: "ProPer"
-                halign: 'center'
-                font_style: 'H2' 
-                color: ACCENT_COLOR 
-                font_name: 'asset/font/Lovely Cute.ttf'
-        
-            MDLabel:
-                text: "Project By A2H"
-                halign: 'center'
-                font_style: 'Body1'
-                pos_hint: {"center_y": 0.8}
-                color: [1, 1, 1, 0.7] 
-            
-            Widget:
-                size_hint_y: 1
-
-    MDFillRoundFlatButton:
-        text: "Mulai"
-        size_hint_x: None
-        width: 200
-        font_name: 'asset/font/Montserrat-Bold.ttf'
-        pos_hint: {"center_x": .5, "center_y": 0.1}
-        md_bg_color: ACCENT_COLOR 
-        text_color: 1, 1, 1, 1
-        font_size: '18sp'
-        font_style: 'H5'
-
+    MDFloatLayout:
+        # Bagian tengah (logo + teks)
+        Image:
+            source: "LOGO PROPER.png"
+            # logo max 40% tinggi layar, tapi tetap proporsional
+            size_hint: 0.33, 0.33
+            pos_hint: {"center_x": 0.5, "center_y": 0.75}
+            allow_stretch: True
+            keep_ratio: True
     
-        on_release: app.root.current = 'login'
+        MDLabel:
+            text: "ProPer"
+            pos_hint: {"center_x": 0.5, "center_y": 0.5}
+            font_style: "H2"
+            halign: 'center'
+            color: app.ACCENT_COLOR
+            font_name: "asset/font/Lovely Cute.ttf"
+
+        MDLabel:
+            text: "Project By A2H"
+            halign: 'center'
+            pos_hint: {"center_x": 0.5, "center_y": 0.3}
+            font_style: "Body1"
+            color: [1, 1, 1, 0.7]
+
+        Widget:
+            size_hint_y: 1
+
+        # Bagian bawah (tombol)
+        BoxLayout:
+            size_hint_y: 0.2
+            padding: dp(10), dp(0)
+            MDAnchorLayout:
+                anchor_x: "center"
+                anchor_y: "center"
+
+                MDFillRoundFlatButton:
+                    text: "Mulai"
+                    size_hint_x: 0.4        # lebar relatif, bukan width fix
+                    font_name: "asset/font/Montserrat-Bold.ttf"
+                    md_bg_color: app.ACCENT_COLOR
+                    text_color: 1, 1, 1, 1
+                    font_size: "18sp"
+                    on_release: app.root.current = "login"

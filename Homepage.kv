@@ -1,0 +1,181 @@
+# Homepage.kv
+
+#: import dp kivy.metrics.dp
+#: import CalendarView calendar_view.CalendarView
+#: import HistoryView history_view.HistoryView
+#: import get_color_from_hex kivy.utils.get_color_from_hex
+
+<Homepage>:
+    on_kv_post: print("DEBUG: HomepageScreen loaded")
+    MDBottomNavigation:
+        id: bottom_nav 
+        panel_color: get_color_from_hex("#4260a3")
+        elevation: 10
+        text_color_active: get_color_from_hex("#f5f5f5")
+    
+        # --- SCREEN 1: DASHBOARD / CALENDAR ---
+        MDBottomNavigationItem:
+            name: "screen 1"
+            text: "Dashboard"
+            icon: "view-dashboard"
+            MDFloatLayout:
+                md_bg_color: get_color_from_hex("#ffeff8")
+
+                MDFillRoundFlatButton:
+                    text: "Logout"
+                    size_hint: None, None
+                    size: "100dp", "40dp"
+                    pos_hint: {"right": 0.98, "top": 0.98}
+                    md_bg_color: get_color_from_hex("#ff6b81")
+                    text_color: 1, 1, 1, 1
+                    on_release: app.logout()
+                
+                MDLabel:
+                    text: "Personalize Your Period..."
+                    font_name: 'asset/font/Montserrat-SemiBoldItalic.ttf'              
+                    font_size: "25sp"
+                    color: get_color_from_hex("#4260a3")
+                    pos_hint: {"center_x": 0.55, "center_y": 0.95}
+
+                # MDCard 1 (Placeholder untuk data user)
+                MDCard:
+                    md_bg_color: get_color_from_hex("#ffffff")
+                    style: "outlined"
+                    size_hint: 0.4, 0.35                 
+                    pos_hint: {"center_x": 0.245, "center_y": 0.73}
+                    MDFloatLayout:
+                        MDLabel:
+                            text: f"Halo, {app.user_nickname}!"                     
+                            font_name: 'asset/font/Montserrat-SemiBold.ttf'
+                            font_size: '20sp'
+                            color: (1, 0.55, 0.75, 1)
+                            halign: 'left'
+                            pos_hint: {"center_x": 0.55, "center_y": 0.86}
+                        MDLabel:
+                            text: "Aplikasi ini dirancang untuk \nmencatat siklus haid dan \nmenampilkan riwayat haid \nsecara rapi dan berkelanjutan. \nYuk, mulai catat siklus haidmu sekarang!"
+                            font_size: '15sp'
+                            font_name: 'asset/font/Montserrat-SemiBold.ttf' 
+                            color: (1, 0.55, 0.75, 1)
+                            pos_hint: {"center_x": 0.55, "center_y": 0.6} 
+                            halign: 'left'                 
+                            
+                        Image:
+                            source: "bunnyceria.png"          
+                            size_hint: None, None
+                            pos_hint: {"center_x": 0.8, "center_y":0.42}
+                            size: dp(220), dp(220)
+                            allow_stretch: True
+
+                # MDCard 2 (5 Minutes Knowledge)
+                MDCard:
+                    md_bg_color: get_color_from_hex("#ffcbdb")
+                    style: "outlined"
+                    size_hint: 0.4, 0.45
+                    pos_hint: {"center_x": 0.245, "center_y": 0.29}
+                    orientation: "vertical"
+                    spacing: "60dp"
+
+                    MDLabel:
+                        text: "5 Minutes Knowlegde"
+                        color: get_color_from_hex("#4260a3")
+                        font_name: 'asset/font/Montserrat-SemiBold.ttf'
+                        font_size: '28sp' 
+                        halign: "center"
+                        pos_hint: {"center_x": 0.5, "center_y": 0.87}
+
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        spacing: "10dp"
+                        padding: "10dp"
+                        size_hint_x: 1
+
+                        MDFillRoundFlatButton:
+                            text: "Kebersihan Sebagian Dari Iman"
+                            font_size: '20sp'
+                            size_hint_x: 0.8
+                            pos_hint: {"center_x": 0.5}
+                            on_release: app.show_info_image("kebersihan.png", "Jaga Kebersihan!!!")
+
+                        MDFillRoundFlatButton:
+                            text: "Apa Itu Istihadhah??"
+                            font_size: '20sp'
+                            size_hint_x: 0.8
+                            pos_hint: {"center_x": 0.5}
+                            on_release: app.show_info_image("istihadhah.png", "Istidahadah Adalah...")
+
+                        MDFillRoundFlatButton:
+                            text: "Tips Siklus Teratur"
+                            font_size: '20sp'
+                            size_hint_x: 0.8
+                            pos_hint: {"center_x": 0.5}
+                            on_release: app.show_info_image("siklusnormal.png", "Tips Siklus Teratur")
+
+                        MDFillRoundFlatButton:
+                            text: "This Is You!"
+                            font_size: '20sp'
+                            size_hint_x: 0.8
+                            pos_hint: {"center_x": 0.5}
+                            on_release: app.show_info_image("thisisyou!.png", "This Is Who? OFC YOU!;D")
+
+                # MDCard 3: Tempat CalendarView
+                MDCard:
+                    md_bg_color: get_color_from_hex("#4260a3")
+                    style: "outlined"
+                    size_hint: 0.5, 0.85
+                    pos_hint: {"center_x": 0.72, "center_y": 0.486}
+                    
+                    # MENEMPATKAN CALENDARVIEW DI DALAM MDCARD INI
+                    CalendarView:
+                        id: calendar_view
+                        pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+        # --- SCREEN 2: STATISTIC ---
+        MDBottomNavigationItem:
+            name: "stats"
+            text: "Statistik"
+            icon: "chart-bar"
+            on_tab_press: app.update_cycle_chart()
+
+            BoxLayout:
+                orientation: "vertical"
+                padding: "20dp"
+                spacing: "20dp"
+                md_bg_color: get_color_from_hex("#ffeff8")
+
+                MDLabel:
+                    text: app.mens_text
+                    font_name: 'asset/font/Montserrat-SemiBoldItalic.ttf'
+                    halign: "center"
+                    font_style: "H6"
+
+                # grafik atas: durasi mens
+                Widget:
+                    id: cycle_avg_canvas
+                    size_hint_y: 0.45
+
+                MDLabel:
+                    text: app.cycle_text
+                    font_name: 'asset/font/Montserrat-SemiBoldItalic.ttf'
+                    halign: "center"
+                    font_style: "H6"
+                    
+
+                # grafik bawah: panjang siklus
+                Widget:
+                    id: mens_avg_canvas
+                    size_hint_y: 0.45
+                    
+        # --- SCREEN 3: HISTORY ---
+        MDBottomNavigationItem:
+            name: "screen 3"
+            text: "History"
+            icon: "history"
+            on_tab_press: app.go_to_history_tab()
+            MDFloatLayout:                               
+                md_bg_color: get_color_from_hex("#ffeff8")
+                # HistoryView TANPA ARGUMEN CALLBACK
+                HistoryView:
+                    id: history_view
+                    # TIDAK ADA CALLBACK DISINI (Sesuai permintaan Anda)
+                    size_hint: 1, 1
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
